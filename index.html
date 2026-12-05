@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>No Gun Ri: Intergenerational Memory &amp; Civic Inquiry (1999–2003)</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ffffff;
+      --surface-alt: #efeae1;
+      --ink: #1e242b;
+      --muted: #555e68;
+      --accent: #2c4c63;
+      --accent-soft: #e3ecf2;
+      --border: #d8d1c5;
+      --warn-bg: #fdf6e7;
+      --warn-border: #e0be70;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 2.5rem 1.5rem 2rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      line-height: 1.2;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 72ch;
+      color: #e6eef4;
+    }
+
+    main {
+      padding: 2rem 1.5rem 3.5rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      color: var(--accent);
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .card-body {
+      padding: 1.5rem;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card h2 {
+      margin: 0.25rem 0 0.75rem;
+      font-size: 1.35rem;
+      line-height: 1.3;
+    }
+
+    .figure-box {
+      margin: 1rem 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.85rem;
+    }
+
+    .figure-box img {
+      display: block;
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    figcaption {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    .inquiry-box {
+      background: var(--bg);
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 0.9rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .inquiry-box strong {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+      margin-bottom: 0.25rem;
+    }
+
+    .teacher-note {
+      margin-top: 1rem;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>No Gun Ri: Intergenerational Memory &amp; Civic Inquiry</h1>
+      <p>
+        Elementary social studies inquiry timeline exploring how survivors, families, students, and
+        communities in South Korea preserved memory and advocated for human rights between 1999 and 2003
+        following the July 1950 No Gun Ri massacre.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="controls" role="group" aria-label="Filter timeline events">
+        <button class="filter-btn active" data-filter="all">All Events (3)</button>
+        <button class="filter-btn" data-filter="vigil">1999 Vigil &amp; Advocacy</button>
+        <button class="filter-btn" data-filter="archive">Archival &amp; Public Displays</button>
+        <button class="filter-btn" data-filter="youth">2003 Youth &amp; Human Rights</button>
+      </div>
+
+      <section class="timeline" id="timeline">
+        <article class="card" data-category="vigil">
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="badge">1999</span>
+              <span>Candlelight Mobilization &amp; Public Advocacy</span>
+              <span>File: <code>images/NoGunRiProtest.jpg</code></span>
+            </div>
+            <h2>Survivors and Allies in Evening Candlelight Demonstration</h2>
+            <p>
+              Survivors and community members hold lit cups and banners during an evening protest
+              calling for official investigation, truth-telling, and accountability for wartime
+              atrocities and human rights concerns.
+            </p>
+            <figure class="figure-box">
+              <img
+                src="images/NoGunRiProtest.jpg"
+                alt="Elderly survivors and demonstrators holding lit candles in cups and banners during an evening protest in South Korea"
+              />
+              <figcaption>
+                Participants holding lit cups and flags during an evening demonstration in South Korea.
+                (Photo credit visible on image: KIM JAE-HWAN / Getty Images.)
+              </figcaption>
+            </figure>
+            <div class="inquiry-grid">
+              <div class="inquiry-box">
+                <strong>I Notice</strong>
+                People of different ages standing together at night holding small lit cups and banners.
+              </div>
+              <div class="inquiry-box">
+                <strong>I Wonder</strong>
+                Why did survivors and supporters gather in public years after the events took place?
+              </div>
+              <div class="inquiry-box">
+                <strong>I Think</strong>
+                Public gatherings help communities ask for answers and keep important histories visible.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="archive">
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="badge">Archival Display</span>
+              <span>Public Memory &amp; Document Walls</span>
+              <span>File: <code>images/NoGunRiProtest1.jpg</code></span>
+            </div>
+            <h2>Examining Posted Photographs and Written Records</h2>
+            <p>
+              Visitors examine photographs and Korean-language written records mounted along a brick
+              wall, showing how activists and citizens use archives and public displays to share
+              evidence and educate the public.
+            </p>
+            <figure class="figure-box">
+              <img
+                src="images/NoGunRiProtest1.jpg"
+                alt="Two people looking closely at photographs and Korean text documents posted along a brick wall"
+              />
+              <figcaption>
+                Visitors reviewing photographs and written records posted on a brick exhibition wall.
+                (Photo credit visible on image: CHOO YOUN-KONG / Getty Images.)
+              </figcaption>
+            </figure>
+            <div class="inquiry-grid">
+              <div class="inquiry-box">
+                <strong>I Notice</strong>
+                Pages of text and photographs arranged side by side on a brick wall outdoors.
+              </div>
+              <div class="inquiry-box">
+                <strong>I Wonder</strong>
+                What kinds of facts or stories are written on the sheets beside the photos?
+              </div>
+              <div class="inquiry-box">
+                <strong>I Think</strong>
+                Putting records in public spaces invites people to learn together and ask questions.
+              </div>
+            </div>
+            <div class="teacher-note">
+              <strong>Classroom Note (Grades 4–5):</strong> This image contains graphic imagery on the
+              right side of the posted wall. Preview with students first or frame the inquiry around
+              how people organize public displays and written records rather than focusing on graphic
+              details.
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="youth">
+          <div class="card-body">
+            <div class="meta-row">
+              <span class="badge">July 15, 2003</span>
+              <span>Yeongdong County, South Korea</span>
+              <span>File: <code>images/NoGunRiProtest2.png</code></span>
+            </div>
+            <h2>1st No Gun Ri Human Rights Writing Contest at Nosong Elementary School</h2>
+            <p>
+              Students with backpacks and community members gather outside Nosong Elementary School
+              in Hwanggan-myeon, Yeongdong County, for the 1st No Gun Ri Human Rights Writing Contest
+              (제1회 노근리 인권 백일장), passing civic memory to a younger generation.
+            </p>
+            <figure class="figure-box">
+              <img
+                src="images/NoGunRiProtest2.png"
+                alt="Students with backpacks and community members gathered in front of a banner for the 1st No Gun Ri Human Rights Writing Contest on July 15, 2003"
+              />
+              <figcaption>
+                July 15, 2003: Students gathered at Nosong Elementary School in Yeongdong County for
+                the 1st No Gun Ri Human Rights Writing Contest.
+              </figcaption>
+            </figure>
+            <div class="inquiry-grid">
+              <div class="inquiry-box">
+                <strong>I Notice</strong>
+                Many school-age children wearing backpacks standing together in front of a speaker and banner.
+              </div>
+              <div class="inquiry-box">
+                <strong>I Wonder</strong>
+                What did students write about human rights at a writing contest connected to No Gun Ri?
+              </div>
+              <div class="inquiry-box">
+                <strong>I Think</strong>
+                Writing and school events help younger generations connect history to fairness and human rights today.
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      Elementary Social Studies Inquiry Project — Place <code>NoGunRiProtest.jpg</code>,
+      <code>NoGunRiProtest2.png</code>, and <code>NoGunRiProtest1.jpg</code> inside the
+      <code>images/</code> folder before uploading to Netlify.
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".card");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.filter;
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.style.display = match ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>
